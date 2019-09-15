@@ -34,16 +34,16 @@ Here's a description of how the BF2 engine interacts with Python code:
     when called later by the game engine, causes the
     `admin.standard_admin` package to be imported. This package
     presently handles team autobalancing and punishing team killing
-    ("TK"). See [Admin Module](Admin_Module "wikilink") for more
+    ("TK"). See [Admin Module](https://github.com/yossizap/BF2-CPython/wiki/Admin-Module) for more
     details.
 6.  Throughout the start-up process, as packages and modules are
     imported into the embedded Python interpreter they are registering
     themselves to receive callbacks when various
-    [events](Event_Reference "wikilink") occur in the BF2 engine.
+    [events](https://github.com/yossizap/BF2-CPython/wiki/Event-Reference) occur in the BF2 engine.
 7.  Some modules need to carry out initialization activities before each
     round can begin; they arrange for their initialization code to be
     called by registering to receive callbacks for
-    [`GameStatusChangedEvents`](Event_Reference#Non-Standard_Events "wikilink").
+    [`GameStatusChangedEvents`](https://github.com/yossizap/BF2-CPython/wiki/Event-Reference#Non-Standard-Events).
     When they receive such a callback and see that the game status is
     "`PreGame`", they execute their initialization code.
 8.  When set-up is complete and the game is running, the Python code
@@ -51,7 +51,7 @@ Here's a description of how the BF2 engine interacts with Python code:
     with the game engine dispatching execution to Python handlers when
     the events they registered for occur. When a player is killed in the
     game, for example, a
-    [`PlayerKilled`](Event_Reference#Player_Events "wikilink") event
+    [`PlayerKilled`](https://github.com/yossizap/BF2-CPython/wiki/Event-Reference#Player-Events) event
     fires, and any modules that registered to receive a callback for
     this event (for example, a module related to keeping score) will be
     called.
@@ -60,7 +60,7 @@ Here's a description of how the BF2 engine interacts with Python code:
     interpreter--the `bf2` packages are **not** reimported or
     reinitialized. Instead, during start-up, modules that need to do
     end-of-round cleanup registered to receive callbacks for
-    [`GameStatusChangedEvents`](Event_Reference#Non-Standard_Events "wikilink"),
+    [`GameStatusChangedEvents`](https://github.com/yossizap/BF2-CPython/wiki/Event-Reference#Non-Standard-Events),
     and when they see the game status change to "`EndGame`" they carry
     out their cleanup activities.
 10.  The game engine now jumps back a few steps in this process, to the
