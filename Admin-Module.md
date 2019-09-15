@@ -21,10 +21,7 @@ administrative module that ships with BF2 is called, appropriately,
 
 You can create your own administrative modules; just put them in the
 `Battlefield 2 Server/admin` directory and change the setting for
-`sv.adminScript` in the `ServerSettings.con` file. One example of a
-custom administrative module can be found
-[here](Scripts:Modified_admin_script "wikilink") (in this case, it's an
-expansion of the `default` module that adds more features).
+`sv.adminScript` in the `ServerSettings.con` file. 
 
 ## Module Methods
 
@@ -33,10 +30,10 @@ are called by the game engine itsef:
 
   - init()  
     The game engine calls this method while it is [starting
-    up](Big_Picture "wikilink"); in the `default` module, this method
+    up](https://github.com/yossizap/BF2-CPython/wiki/Big-Picture); in the `default` module, this method
     reads the admin configuration file (`default.cfg`), initializes the
     admin system, registers to receive
-    [RemoteCommand](Event_Reference#Command_Events "wikilink") events,
+    [RemoteCommand](https://github.com/yossizap/BF2-CPython/wiki/Event-Reference#Command_Events) events,
     etc.
   - shutdown()  
     The game engine calls this method when the server is shutting down
@@ -67,7 +64,7 @@ five facilities that this Python code uses:
     module, but the fact that it's imported based on a configuration
     directive means that it could easily be changed to a custom module.
   - The game engine provides an event,
-    [RemoteCommand](Event_Reference#Command_Events "wikilink"), that
+    [RemoteCommand](https://github.com/yossizap/BF2-CPython/wiki/Event-Reference#Command_Events), that
     fires whenever an in-game player accesses their console and types
     any line beginning with "rcon". The event passes any registered
     callback handlers the actual command typed by the player. This is
