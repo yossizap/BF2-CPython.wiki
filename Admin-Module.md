@@ -64,4 +64,67 @@ five facilities that this Python code uses:
   - As part of it's [start-up procedure](Big_Picture "wikilink"), the
     server imports the Python module in the `admin` directory specified
     by the `sv.adminScript` directive. This is normally the `default`
-    module, but the fact
+    module, but the fact that it's imported based on a configuration
+    directive means that it could easily be changed to a custom module.
+  - The game engine provides an event,
+    [RemoteCommand](Event_Reference#Command_Events "wikilink"), that
+    fires whenever an in-game player accesses their console and types
+    any line beginning with "rcon". The event passes any registered
+    callback handlers the actual command typed by the player. This is
+    how the `default` module receives RCon commands from players (but it
+    can be used by other Python code, as well).
+  - The game engine provides a method, `host.rcon_feedback`, that can be
+    used to send messages to a player's in-game console. This is what
+    the `default` module uses to send responses to players' RCon
+    commands back to them (but it can be used by other Python code,
+    also).
+  - The game engine calls the `update` method of the `default` module
+    (or whatever module has been specified by `sv.adminScript`)
+    repeatedly, generally about every 30 milliseconds (roughly 30 times
+    per second). The `default` module uses this to run a fast check for
+    input on a TCP port (normally port 4711) for RCon commands--this is
+    how the network RCon interface receives commands. More information
+    about the RCon protocol the `default` module implements can be found
+    in the [RCon Protocol Specification](RCon_Protocol "wikilink")
+  - When the `default` module decides to execute a console command from
+    a remote user, it passes it on to the game engine for execution
+    using the `host.rcon_invoke` method. This method isn't specific to
+    RCon commands--in fact, it doesn't execute RCon commands at all--it
+    executes server console commands, and can be used to good effect by
+    any Python code. Note, however, that there is presently a bug in BF2
+    that prevents any feedback from PunkBuster commands from being sent
+    back to the caller of `host.rcon_invoke`; since this is the only way
+    remote console commands are executed, it means that RCon users can
+    never see any feedback from PunkBuster commands they send via RCon.
+
+The `default` module implements just three RCon commands (but could
+easily be extended to add others):
+
+  - login <password>  
+    `default` won't accept any other RCon commands until this command is
+    given with the valid password, as specified in the `default.cfg`
+    file.
+  - users  
+    lists players connected to the server, along with their [IP
+    Addresses](Player_Identity#IP_address "wikilink") and [CD key
+    hashes](Player_Identity#CD_Key_Hash "wikilink"). \[edit by cyber37
+    (i don't delete last sayed) no it's not that when you unter users
+    the server send to you the ip of admins who are using the rcon
+    protocol for the server\]
+  - exec <server command>  
+    executes any server command.
+
+(Note that from a player's in-game console window, each of these
+commands must be preceeded by the word "rcon" to cause the game engine
+to send it to the `default` module; from a TCP RCon connection, these
+commands are typed exactly as shown).
+
+## Other Administrative Functions
+
+When the game engine imports the `default` administrative module, one of
+the things the module does is to import the `standard_admin` module.
+When `standard_admin` is imported, it in turn imports and initializes
+two other modules:
+
+  - standard\_admin.autobalance
+  - standard\_admin.tk\_punish
